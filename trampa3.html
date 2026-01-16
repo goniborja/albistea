@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ Tercera Alerta</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0a0a;
+            background-image: 
+                radial-gradient(ellipse at top, #1a0505 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, #050a1a 0%, transparent 50%);
+            font-family: 'Inter', sans-serif;
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .click-counter {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .click-number {
+            font-size: 100px;
+            font-weight: 800;
+            color: #ff3333;
+            text-shadow: 0 0 50px rgba(255, 51, 51, 0.6);
+            font-family: 'JetBrains Mono', monospace;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .click-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 5px;
+        }
+
+        .main-message {
+            background: linear-gradient(135deg, #1a1010, #141414);
+            border: 1px solid #442222;
+            border-left: 4px solid #ff3333;
+            border-radius: 8px;
+            padding: 35px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .main-message h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .main-message .subtext {
+            font-size: 18px;
+            color: #ff6666;
+            font-weight: 600;
+        }
+
+        .shame-box {
+            background: rgba(255, 51, 51, 0.1);
+            border: 1px solid rgba(255, 51, 51, 0.3);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .shame-box p {
+            font-size: 15px;
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        .shame-box .emphasis {
+            color: #ff9999;
+            font-weight: 600;
+        }
+
+        .data-box {
+            background: #0d0d0d;
+            border: 1px solid #222;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .data-box-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #222;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #ff3333;
+            border-radius: 50%;
+            animation: blink 0.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        .data-box-title {
+            font-size: 11px;
+            color: #ff6666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #1a1a1a;
+            font-size: 13px;
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-label {
+            color: #666;
+        }
+
+        .data-value {
+            color: #ff6666;
+            text-align: right;
+        }
+
+        .data-value.warning {
+            color: #ff3333;
+            font-weight: 700;
+        }
+
+        .link-button {
+            display: block;
+            width: 100%;
+            padding: 18px 30px;
+            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ffcc00;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .link-button:hover {
+            background: linear-gradient(135deg, #222, #1a1a1a);
+            border-color: #ffcc00;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.2);
+        }
+
+        .question-mark {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 11px;
+            color: #444;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="click-counter">
+            <div class="click-number">3</div>
+            <div class="click-label">clicks registrados</div>
+        </div>
+
+        <div class="main-message">
+            <h1>No serás tan tonto, otra vez...</h1>
+            <p class="subtext">¿En serio?</p>
+        </div>
+
+        <div class="shame-box">
+            <p>Tres clicks. <span class="emphasis">Tres.</span></p>
+            <p>Te lo han dicho dos veces y sigues pinchando.</p>
+            <p>Esto ya dice bastante de ti.</p>
+        </div>
+
+        <div class="data-box">
+            <div class="data-box-header">
+                <div class="status-dot"></div>
+                <div class="data-box-title">Perfil de actividad sospechosa</div>
+            </div>
+            <div class="data-row">
+                <span class="data-label">IP identificada</span>
+                <span class="data-value" id="ip">Obteniendo...</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Zona geográfica</span>
+                <span class="data-value" id="location">Obteniendo...</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Operador</span>
+                <span class="data-value" id="isp">Obteniendo...</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Nivel de rastro</span>
+                <span class="data-value warning">ALTO — 3 interacciones</span>
+            </div>
+        </div>
+
+        <a href="trampa4.html" class="link-button">
+            <span class="question-mark">🤔</span> ¿Hay algo más?
+        </a>
+
+        <div class="footer-text">
+            Patrón de comportamiento registrado • <span id="timestamp"></span>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('timestamp').textContent = new Date().toLocaleString('es-ES');
+
+        fetch('https://ip-api.com/json/?lang=es')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('ip').textContent = data.query;
+                document.getElementById('location').textContent = data.city + ', ' + data.regionName;
+                document.getElementById('isp').textContent = data.isp;
+            })
+            .catch(() => {
+                document.getElementById('ip').textContent = 'Capturada';
+                document.getElementById('location').textContent = 'España';
+                document.getElementById('isp').textContent = 'Localizado';
+            });
+    </script>
+</body>
+</html>

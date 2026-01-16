@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ Alerta de Seguridad</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0a0a;
+            background-image: 
+                radial-gradient(ellipse at top, #1a0a0a 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, #0a0a1a 0%, transparent 50%);
+            font-family: 'Inter', sans-serif;
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .alert-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ff3333;
+        }
+
+        .alert-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff3333, #cc0000);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 30px rgba(255, 51, 51, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        .alert-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ff6666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .alert-subtitle {
+            font-size: 11px;
+            color: #666;
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 5px;
+        }
+
+        .main-message {
+            background: linear-gradient(135deg, #1a1a1a, #141414);
+            border: 1px solid #333;
+            border-left: 4px solid #ff3333;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .main-message h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .main-message p {
+            font-size: 16px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .data-box {
+            background: #0d0d0d;
+            border: 1px solid #222;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .data-box-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #222;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #ff3333;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .data-box-title {
+            font-size: 11px;
+            color: #ff6666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #1a1a1a;
+            font-size: 13px;
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-label {
+            color: #666;
+        }
+
+        .data-value {
+            color: #ff9999;
+            text-align: right;
+        }
+
+        .data-value.loading {
+            color: #666;
+        }
+
+        .warning-text {
+            text-align: center;
+            font-size: 12px;
+            color: #ff6666;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255, 51, 51, 0.1);
+            border-radius: 6px;
+            border: 1px solid rgba(255, 51, 51, 0.2);
+        }
+
+        .link-button {
+            display: block;
+            width: 100%;
+            padding: 18px 30px;
+            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #4da6ff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .link-button:hover {
+            background: linear-gradient(135deg, #222, #1a1a1a);
+            border-color: #4da6ff;
+            box-shadow: 0 0 20px rgba(77, 166, 255, 0.2);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 11px;
+            color: #444;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="alert-header">
+            <div class="alert-icon">⚠️</div>
+            <div>
+                <div class="alert-title">Alerta de Seguridad</div>
+                <div class="alert-subtitle">Conexión registrada • <span id="timestamp"></span></div>
+            </div>
+        </div>
+
+        <div class="main-message">
+            <h1>Si has entrado aquí es que estás acojonado.</h1>
+            <p>Tu conexión ha sido detectada y registrada automáticamente. Los datos que aparecen a continuación son reales y corresponden a tu dispositivo actual.</p>
+        </div>
+
+        <div class="data-box">
+            <div class="data-box-header">
+                <div class="status-dot"></div>
+                <div class="data-box-title">Datos de conexión capturados</div>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Dirección IP</span>
+                <span class="data-value" id="ip">Obteniendo...</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Ubicación aproximada</span>
+                <span class="data-value" id="location">Obteniendo...</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Proveedor de Internet</span>
+                <span class="data-value" id="isp">Obteniendo...</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Navegador</span>
+                <span class="data-value" id="browser">Obteniendo...</span>
+            </div>
+        </div>
+
+        <div class="warning-text">
+            ⚠️ Información almacenada con fines de seguridad
+        </div>
+
+        <a href="trampa2.html" class="link-button">
+            📰 Acceder a la noticia sobre consecuencias legales
+        </a>
+
+        <div class="footer-text">
+            Registro automático de actividad • Sesión activa
+        </div>
+    </div>
+
+    <script>
+        // Timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString('es-ES');
+
+        // Browser detection
+        const getBrowser = () => {
+            const ua = navigator.userAgent;
+            if (ua.includes('Chrome')) return 'Chrome';
+            if (ua.includes('Firefox')) return 'Firefox';
+            if (ua.includes('Safari')) return 'Safari';
+            if (ua.includes('Edge')) return 'Edge';
+            return 'Desconocido';
+        };
+        document.getElementById('browser').textContent = getBrowser() + ' / ' + navigator.platform;
+
+        // IP and location data
+        fetch('https://ip-api.com/json/?lang=es')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('ip').textContent = data.query;
+                document.getElementById('location').textContent = data.city + ', ' + data.regionName + ', ' + data.country;
+                document.getElementById('isp').textContent = data.isp;
+            })
+            .catch(() => {
+                document.getElementById('ip').textContent = 'Detectada';
+                document.getElementById('location').textContent = 'España';
+                document.getElementById('isp').textContent = 'Registrado';
+            });
+    </script>
+</body>
+</html>
